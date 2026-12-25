@@ -5,7 +5,7 @@ An SEO linter for built sites and live pages. It finds the mistakes that quietly
 Use it from the command line, in CI, or as a library. It runs locally, needs no account, and sends no telemetry.
 
 ```console
-$ npx github:manoharsbst/ranklumen-seo-lint ./dist --site https://example.com
+$ npx github:RankLumen/ranklumen-seo-lint ./dist --site https://example.com
 
 error  hreflang-invalid
   dist/index.html:8
@@ -51,16 +51,16 @@ Node.js 20.19 or later.
 
 ```sh
 # A build folder: every page, plus the links between them
-npx github:manoharsbst/ranklumen-seo-lint ./dist --site https://example.com
+npx github:RankLumen/ranklumen-seo-lint ./dist --site https://example.com
 
 # One live page
-npx github:manoharsbst/ranklumen-seo-lint https://example.com/pricing
+npx github:RankLumen/ranklumen-seo-lint https://example.com/pricing
 
 # Every page in the sitemap
-npx github:manoharsbst/ranklumen-seo-lint https://example.com --sitemap --max-pages 200
+npx github:RankLumen/ranklumen-seo-lint https://example.com --sitemap --max-pages 200
 
 # A preview deployment, checked as if it were the real site
-npx github:manoharsbst/ranklumen-seo-lint https://my-branch.preview.example.dev --site https://example.com
+npx github:RankLumen/ranklumen-seo-lint https://my-branch.preview.example.com --site https://example.com
 ```
 
 The examples below use `seo-lint`, the name of the installed command.
@@ -91,7 +91,7 @@ Findings appear as annotations on the pull request and in the job summary.
 
 ```yaml
 - run: npm run build
-- uses: manoharsbst/ranklumen-seo-lint@v0
+- uses: RankLumen/ranklumen-seo-lint@v0
   with:
     target: ./dist
     site: https://example.com
@@ -146,5 +146,7 @@ Bug reports are welcome, above all about false positives. Include the smallest H
 ## About
 
 Built by [RankLumen](https://ranklumen.com), an SEO platform. The rules come from the site audit we run there, rewritten to work on their own.
+
+This linter reads your HTML. For a quick look at a live site's SEO and AI visibility, there is a [free snapshot](https://app.ranklumen.com/free-insights) that needs no account.
 
 [MIT licence](LICENSE)

@@ -16,23 +16,40 @@ jobs:
             node: 24
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
       - run: npm test
+
+  # Runs the action as a user's workflow does: on the runner's own Node.js,
+  # with no install step before it.
   action:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Run the action on the example site
-        id: lint
+      - uses: actions/checkout@v7
+      - name: Dependencies are not installed yet
+        shell: bash
+        run: test ! -e node_modules
+      # A crash also fails a step, so first prove that the action can succeed.
+      - name: Report only
+        uses: ./
+        with:
+          target: ./examples/broken-site
+          site: https://example.com
+          fail-on: never
+      - name: Fail on errors
+        id: strict
         continue-on-error: true
         uses: ./
         with:
           target: ./examples/broken-site
           site: https://example.com
-      - name: The example site must fail
-        if: steps.lint.outcome != 'failure'
+      - name: The errors must have failed the step
+        if: steps.strict.outcome != 'failure'
+        shell: bash
         run: exit 1
