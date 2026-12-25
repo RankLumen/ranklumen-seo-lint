@@ -5,7 +5,7 @@ import { extractPage } from './page.js';
 import { checkRobots, parseRobots } from './robots.js';
 
 export const USER_AGENT = 'ranklumen-seo-lint';
-const UA_HEADER = `Mozilla/5.0 (compatible; ${USER_AGENT}/0.1; +https://github.com/manoharsbst/ranklumen-seo-lint)`;
+const UA_HEADER = `Mozilla/5.0 (compatible; ${USER_AGENT}/0.1; +https://github.com/RankLumen/ranklumen-seo-lint)`;
 const PLACEHOLDER = 'https://site.invalid/';
 const MAX_BODY_BYTES = 50 * 1024 * 1024;
 const SKIPPED_DIRS = new Set(['node_modules', '.git']);

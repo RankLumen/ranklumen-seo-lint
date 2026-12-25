@@ -19,10 +19,10 @@
     "cli"
   ],
   "homepage": "https://ranklumen.com",
-  "bugs": "https://github.com/manoharsbst/ranklumen-seo-lint/issues",
+  "bugs": "https://github.com/RankLumen/ranklumen-seo-lint/issues",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/manoharsbst/ranklumen-seo-lint.git"
+    "url": "git+https://github.com/RankLumen/ranklumen-seo-lint.git"
   },
   "license": "MIT",
   "author": "RankLumen (https://ranklumen.com)",
