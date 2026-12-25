@@ -1,0 +1,43 @@
+name: RankLumen SEO Lint
+description: Check a built site or a live URL for SEO errors, with annotations on the files that cause them.
+author: RankLumen
+branding:
+  icon: search
+  color: purple
+inputs:
+  target:
+    description: Build output folder (for example ./dist) or a URL
+    required: true
+  site:
+    description: Public URL of the site
+    default: ''
+  sitemap:
+    description: 'For a URL: check every page in the sitemap (true or false)'
+    default: 'false'
+  fail-on:
+    description: Fail the job on error, warning, notice or never. Default is the config file's failOn, or error.
+    default: ''
+  config:
+    description: Path of the config file
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Install
+      shell: bash
+      run: npm ci --omit=dev --no-audit --no-fund --silent --prefix "$GITHUB_ACTION_PATH"
+    - name: Lint
+      shell: bash
+      env:
+        INPUT_TARGET: ${{ inputs.target }}
+        INPUT_SITE: ${{ inputs.site }}
+        INPUT_SITEMAP: ${{ inputs.sitemap }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_CONFIG: ${{ inputs.config }}
+      run: |
+        args=(--format github)
+        if [ -n "$INPUT_SITE" ]; then args+=("--site=$INPUT_SITE"); fi
+        if [ -n "$INPUT_FAIL_ON" ]; then args+=("--fail-on=$INPUT_FAIL_ON"); fi
+        if [ -n "$INPUT_CONFIG" ]; then args+=("--config=$INPUT_CONFIG"); fi
+        if [ "$INPUT_SITEMAP" = "true" ]; then args+=(--sitemap); fi
+        node "$GITHUB_ACTION_PATH/src/cli.js" "${args[@]}" -- "$INPUT_TARGET"
