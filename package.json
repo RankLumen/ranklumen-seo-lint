@@ -1,0 +1,48 @@
+{
+  "name": "ranklumen-seo-lint",
+  "version": "0.1.0",
+  "description": "SEO linter for built sites and live pages: titles, canonicals, hreflang, JSON-LD, robots.txt, sitemaps and AI crawler access. CLI, library and GitHub Action.",
+  "keywords": [
+    "seo",
+    "seo-linter",
+    "lint",
+    "technical-seo",
+    "hreflang",
+    "json-ld",
+    "structured-data",
+    "robots-txt",
+    "sitemap",
+    "canonical",
+    "ai-crawlers",
+    "static-site",
+    "github-action",
+    "cli"
+  ],
+  "homepage": "https://ranklumen.com",
+  "bugs": "https://github.com/manoharsbst/ranklumen-seo-lint/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/manoharsbst/ranklumen-seo-lint.git"
+  },
+  "license": "MIT",
+  "author": "RankLumen (https://ranklumen.com)",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "seo-lint": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "docs"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "docs": "node scripts/build-docs.js"
+  },
+  "dependencies": {
+    "parse5": "^8.1.1"
+  }
+}
