@@ -5,7 +5,7 @@ An SEO linter for built sites and live pages. It finds the mistakes that quietly
 Use it from the command line, in CI, or as a library. It runs locally, needs no account, and sends no telemetry.
 
 ```console
-$ npx github:RankLumen/ranklumen-seo-lint ./dist --site https://example.com
+$ npx ranklumen-seo-lint ./dist --site https://example.com
 
 error  hreflang-invalid
   dist/index.html:8
@@ -51,16 +51,16 @@ Node.js 20.19 or later.
 
 ```sh
 # A build folder: every page, plus the links between them
-npx github:RankLumen/ranklumen-seo-lint ./dist --site https://example.com
+npx ranklumen-seo-lint ./dist --site https://example.com
 
 # One live page
-npx github:RankLumen/ranklumen-seo-lint https://example.com/pricing
+npx ranklumen-seo-lint https://example.com/pricing
 
 # Every page in the sitemap
-npx github:RankLumen/ranklumen-seo-lint https://example.com --sitemap --max-pages 200
+npx ranklumen-seo-lint https://example.com --sitemap --max-pages 200
 
 # A preview deployment, checked as if it were the real site
-npx github:RankLumen/ranklumen-seo-lint https://my-branch.preview.example.com --site https://example.com
+npx ranklumen-seo-lint https://my-branch.preview.example.com --site https://example.com
 ```
 
 The examples below use `seo-lint`, the name of the installed command.
